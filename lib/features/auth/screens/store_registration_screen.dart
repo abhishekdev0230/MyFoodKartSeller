@@ -452,7 +452,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
 
                               CustomTextFieldWidget(
                                 hintText: 'taxpayer_identification_number_tin'.tr,
-                                labelText: 'tin'.tr,
+                                labelText: 'Fssai license no'.tr,
                                 controller: _tinNumberController,
                                 inputAction: TextInputAction.done,
                                 inputType: TextInputType.number,

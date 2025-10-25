@@ -209,13 +209,17 @@ class _SignInScreenState extends State<SignInScreen> {
                     onPressed: () async {
                       Get.toNamed(RouteHelper.getRestaurantRegistrationRoute());
                     },
-                    child: RichText(text: TextSpan(children: [
-                      TextSpan(text: '${'join_as'.tr} ', style: robotoRegular.copyWith(color: Theme.of(context).disabledColor)),
-                      TextSpan(
-                        text: 'vendor'.tr,
-                        style: robotoMedium.copyWith(color: Theme.of(context).textTheme.bodyLarge!.color),
-                      ),
-                    ])),
+                    child: Container(
+                      padding: EdgeInsets.symmetric(horizontal: 10,vertical: 5),
+                      decoration: BoxDecoration(borderRadius: BorderRadius.circular(10),border: Border.all(color: Color(0xFF600066))),
+                      child: RichText(text: TextSpan(children: [
+                        TextSpan(text: '${'join_as'.tr} ', style: robotoMedium.copyWith(color: Theme.of(context).textTheme.bodyLarge!.color),),
+                        TextSpan(
+                          text: 'vendor'.tr,
+                          style: robotoMedium.copyWith(color: Theme.of(context).textTheme.bodyLarge!.color),
+                        ),
+                      ])),
+                    ),
                   ) : const SizedBox(),
 
                 ]);

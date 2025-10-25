@@ -44,6 +44,7 @@ class OrderDetailsScreen extends StatefulWidget {
   final int orderId;
   final bool isRunningOrder;
   final bool fromNotification;
+
   const OrderDetailsScreen(
       {super.key,
       required this.orderId,
@@ -436,20 +437,169 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen>
                                     const SizedBox(
                                         height: Dimensions.paddingSizeSmall),
 
-                                    ListView.builder(
-                                      shrinkWrap: true,
-                                      physics:
-                                          const NeverScrollableScrollPhysics(),
-                                      itemCount: orderController
-                                          .orderDetailsModel!.length,
-                                      itemBuilder: (context, index) {
-                                        return OrderItemWidget(
-                                            order: order,
-                                            orderDetails: orderController
-                                                .orderDetailsModel![index]);
-                                      },
+                                    // ListView.builder(
+                                    //   shrinkWrap: true,
+                                    //   physics:
+                                    //       const NeverScrollableScrollPhysics(),
+                                    //   itemCount: orderController
+                                    //       .orderDetailsModel!.length,
+                                    //   itemBuilder: (context, index) {
+                                    //     return OrderItemWidget(
+                                    //         order: order,
+                                    //         orderDetails: orderController
+                                    //             .orderDetailsModel![index]);
+                                    //   },
+                                    // ),
+                                    ///..............same image......
+/*   Container(
+                                      padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 12),
+                                      color: Colors.grey.shade100,
+                                      child: Row(
+                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                        children: [
+
+                                          /// 🔹 Left side → Icon + "Order Details"
+                                          Row(
+                                            children: [
+                                              const Icon(Icons.receipt_long, size: 20, color: Colors.black87), // ✅ Icon add
+                                              const SizedBox(width: 6),
+                                              Text(
+                                                "Order Details",
+                                                style: robotoMedium.copyWith(fontSize: 16),
+                                              ),
+                                            ],
+                                          ),
+
+                                          /// 🔹 Right side → Item Count + Dropdown Icon
+                                          Row(
+                                            children: [
+                                              Text(
+                                                "${orderController.orderDetailsModel!.length} Items",
+                                                style: robotoRegular.copyWith(
+                                                  fontSize: 14,
+                                                  color: Colors.grey.shade600,
+                                                ),
+                                              ),
+                                              const SizedBox(width: 4),
+                                              const Icon(
+                                                Icons.keyboard_arrow_down, // ✅ Dropdown icon
+                                                size: 22,
+                                                color: Colors.grey,
+                                              ),
+                                            ],
+                                          ),
+                                        ],
+                                      ),
                                     ),
 
+
+                                    ListView.builder(
+                                      shrinkWrap: true,
+                                      physics: const NeverScrollableScrollPhysics(),
+                                      itemCount: orderController.orderDetailsModel!.length,
+                                      itemBuilder: (context, index) {
+                                        return SimpleOrderItemWidget(
+                                          orderDetails: orderController.orderDetailsModel![index],
+                                        );
+                                      },
+                                    ),*/
+                                    Container(
+                                      padding:
+                                          const EdgeInsets.only(bottom: 10),
+                                      decoration: BoxDecoration(
+                                        color: Colors.white,
+                                        borderRadius: BorderRadius.circular(8),
+                                        border: Border.all(
+                                            color: Colors.grey.shade300,
+                                            width: 1),
+                                      ),
+                                      child: Column(
+                                        children: [
+                                          // 🔹 Top Header Section (Order Details + Icons)
+                                          Container(
+                                            padding: const EdgeInsets.symmetric(
+                                                vertical: 10, horizontal: 12),
+                                            decoration: BoxDecoration(
+                                              color: Colors.grey.shade100,
+                                              borderRadius:
+                                                  const BorderRadius.only(
+                                                topLeft: Radius.circular(8),
+                                                topRight: Radius.circular(8),
+                                              ),
+                                            ),
+                                            child: Row(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment
+                                                      .spaceBetween,
+                                              children: [
+                                                /// Left → Icon + Title
+                                                Row(
+                                                  children: [
+                                                    const Icon(
+                                                        Icons.receipt_long,
+                                                        size: 20,
+                                                        color: Colors.black87),
+                                                    const SizedBox(width: 6),
+                                                    Text(
+                                                      "Order Details",
+                                                      style:
+                                                          robotoMedium.copyWith(
+                                                              fontSize: 16),
+                                                    ),
+                                                  ],
+                                                ),
+
+                                                /// Right → Item Count + Dropdown Arrow
+                                                Row(
+                                                  children: [
+                                                    Text(
+                                                      "${orderController.orderDetailsModel!.length} Items",
+                                                      style: robotoRegular
+                                                          .copyWith(
+                                                        fontSize: 14,
+                                                        color: Colors
+                                                            .grey.shade600,
+                                                      ),
+                                                    ),
+                                                    const SizedBox(width: 4),
+                                                    const Icon(
+                                                        Icons
+                                                            .keyboard_arrow_down,
+                                                        size: 22,
+                                                        color: Colors.grey),
+                                                  ],
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+
+                                          // 🔹 Items List Section
+                                          ListView.builder(
+                                            shrinkWrap: true,
+                                            physics:
+                                                const NeverScrollableScrollPhysics(),
+                                            itemCount: orderController
+                                                .orderDetailsModel!.length,
+                                            itemBuilder: (context, index) {
+                                              return Padding(
+                                                padding:
+                                                    const EdgeInsets.symmetric(
+                                                        horizontal: 12,
+                                                        vertical: 6),
+                                                child: SimpleOrderItemWidget(
+                                                  orderDetails: orderController
+                                                          .orderDetailsModel![
+                                                      index],
+                                                ),
+                                              );
+                                            },
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                    SizedBox(
+                                      height: 15,
+                                    ),
                                     (order.orderNote != null &&
                                             order.orderNote!.isNotEmpty)
                                         ? Column(
@@ -1224,34 +1374,34 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen>
                                         height:
                                             referrerBonusAmount > 0 ? 10 : 0),
 
-                                    taxIncluded || (tax == 0)
-                                        ? const SizedBox()
-                                        : Row(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.spaceBetween,
-                                            children: [
-                                                Text('vat_tax'.tr,
-                                                    style: robotoRegular),
-                                                Text(
-                                                    '(+) ${PriceConverterHelper.convertPrice(tax)}',
-                                                    style: robotoRegular),
-                                              ]),
-                                    SizedBox(
-                                        height:
-                                            taxIncluded || (tax == 0) ? 0 : 10),
+                                    // taxIncluded || (tax == 0)
+                                    //     ? const SizedBox()
+                                    //     : Row(
+                                    //         mainAxisAlignment:
+                                    //             MainAxisAlignment.spaceBetween,
+                                    //         children: [
+                                    //             Text('vat_tax'.tr,
+                                    //                 style: robotoRegular),
+                                    //             Text(
+                                    //                 '(+) ${PriceConverterHelper.convertPrice(tax)}',
+                                    //                 style: robotoRegular),
+                                    //           ]),
+                                    // SizedBox(
+                                    //     height:
+                                    //         taxIncluded || (tax == 0) ? 0 : 10),
 
-                                    Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        Text('delivery_man_tips'.tr,
-                                            style: robotoRegular),
-                                        Text(
-                                            '(+) ${PriceConverterHelper.convertPrice(dmTips)}',
-                                            style: robotoRegular),
-                                      ],
-                                    ),
-                                    const SizedBox(height: 10),
+                                    // Row(
+                                    //   mainAxisAlignment:
+                                    //       MainAxisAlignment.spaceBetween,
+                                    //   children: [
+                                    //     Text('delivery_man_tips'.tr,
+                                    //         style: robotoRegular),
+                                    //     Text(
+                                    //         '(+) ${PriceConverterHelper.convertPrice(dmTips)}',
+                                    //         style: robotoRegular),
+                                    //   ],
+                                    // ),
+                                    // const SizedBox(height: 10),
 
                                     (extraPackagingAmount > 0)
                                         ? Row(
@@ -1293,21 +1443,21 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen>
                                         ? const SizedBox(height: 10)
                                         : const SizedBox(),
 
-                                    Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
-                                        children: [
-                                          Text('delivery_fee'.tr,
-                                              style: robotoRegular),
-                                          Text(
-                                              '(+) ${PriceConverterHelper.convertPrice(deliveryCharge)}',
-                                              style: robotoRegular),
-                                        ]),
+                                    ///.......by gururaj sir.........
+//                                     Row(
+//                                         mainAxisAlignment:
+//                                             MainAxisAlignment.spaceBetween,
+//                                         children: [
+//                                           Text('delivery_fee'.tr,
+//                                               style: robotoRegular),
+//                                           Text(
+//                                               '(+) ${PriceConverterHelper.convertPrice(deliveryCharge)}',
+//                                               style: robotoRegular),
+//                                         ]),
 
                                     Padding(
-                                      padding: const EdgeInsets.symmetric(
-                                          vertical:
-                                              Dimensions.paddingSizeSmall),
+                                      padding: const EdgeInsets.only(
+                                          bottom: Dimensions.paddingSizeSmall),
                                       child: Divider(
                                           thickness: 1,
                                           color: Theme.of(context)
@@ -1438,6 +1588,15 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen>
                                             ),
                                           ])
                                         : const SizedBox(),
+                                    Text('(Tax included)',
+                                        style: TextStyle(
+                                          fontSize: 12,
+                                          fontFamily: AppConstants.fontFamily,
+                                          fontWeight: FontWeight.w400,
+                                        ),
+
+
+                                    ),
                                   ]))),
                     )),
                     showDeliveryConfirmImage &&
@@ -1696,7 +1855,8 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen>
                                 : showSlider
                                     ? (controllerOrderModel.orderStatus ==
                                                 'pending' &&
-                                            (controllerOrderModel.orderType ==
+                                            (controllerOrderModel
+                                                        .orderType ==
                                                     'take_away' ||
                                                 restConfModel ||
                                                 selfDelivery) &&
@@ -1778,69 +1938,120 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen>
                                               )),
                                             ]),
                                           )
-                                        : Padding(padding: const EdgeInsets.symmetric(
-                                                horizontal: Dimensions.paddingSizeSmall),
-                                            child: (((controllerOrderModel.orderStatus == 'pending')
-                                                || (controllerOrderModel.orderStatus == 'confirmed')
-                                                || (controllerOrderModel.orderStatus == 'accepted' && controllerOrderModel.confirmed != null))
-                                                && Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText!)
-
+                                        : Padding(
+                                            padding: const EdgeInsets.symmetric(
+                                                horizontal:
+                                                    Dimensions
+                                                        .paddingSizeSmall),
+                                            child: (((controllerOrderModel
+                                                                .orderStatus ==
+                                                            'pending') ||
+                                                        (controllerOrderModel
+                                                                .orderStatus ==
+                                                            'confirmed') ||
+                                                        (controllerOrderModel
+                                                                    .orderStatus ==
+                                                                'accepted' &&
+                                                            controllerOrderModel
+                                                                    .confirmed !=
+                                                                null)) &&
+                                                    Get.find<SplashController>()
+                                                        .configModel!
+                                                        .moduleConfig!
+                                                        .module!
+                                                        .showRestaurantText!)
                                                 ? Row(
                                                     children: [
                                                       Expanded(
                                                         child: GestureDetector(
                                                           onTap: () {
-                                                            debugPrint("confirmOrder.............");
+                                                            debugPrint(
+                                                                "confirmOrder.............");
 
-                                                            if (controllerOrderModel.orderStatus == 'pending' &&
-                                                                (controllerOrderModel.orderType == 'take_away' || restConfModel || selfDelivery)) {
+                                                            if (controllerOrderModel
+                                                                        .orderStatus ==
+                                                                    'pending' &&
+                                                                (controllerOrderModel
+                                                                            .orderType ==
+                                                                        'take_away' ||
+                                                                    restConfModel ||
+                                                                    selfDelivery)) {
                                                               Get.dialog(
                                                                 ConfirmationDialogWidget(
-                                                                  icon: Images.warning,
-                                                                  title: 'are_you_sure_to_confirm'.tr,
-                                                                  description: 'you_want_to_confirm_this_order'.tr,
-                                                                  onYesPressed: () {
+                                                                  icon: Images
+                                                                      .warning,
+                                                                  title:
+                                                                      'are_you_sure_to_confirm'
+                                                                          .tr,
+                                                                  description:
+                                                                      'you_want_to_confirm_this_order'
+                                                                          .tr,
+                                                                  onYesPressed:
+                                                                      () {
                                                                     orderController.updateOrderStatus(
-                                                                        widget.orderId,
-                                                                        AppConstants.confirmed, back: true);
+                                                                        widget
+                                                                            .orderId,
+                                                                        AppConstants
+                                                                            .confirmed,
+                                                                        back:
+                                                                            true);
                                                                   },
-                                                                  onNoPressed: () {
+                                                                  onNoPressed:
+                                                                      () {
                                                                     if (cancelPermission!) {
                                                                       orderController.updateOrderStatus(
-                                                                          widget.orderId,
-                                                                          AppConstants.canceled,
-                                                                          back: true);
+                                                                          widget
+                                                                              .orderId,
+                                                                          AppConstants
+                                                                              .canceled,
+                                                                          back:
+                                                                              true);
                                                                     } else {
                                                                       Get.back();
                                                                     }
                                                                   },
                                                                 ),
-                                                                barrierDismissible: false,
+                                                                barrierDismissible:
+                                                                    false,
                                                               );
                                                             }
                                                           },
                                                           child: Container(
-                                                            padding: EdgeInsets.all(5),
-                                                            alignment: Alignment.center,
-                                                            decoration: BoxDecoration(
-                                                              border: Border.all(color: Colors.black),
-                                                              borderRadius: BorderRadius.circular(10),
-                                                              color: Colors.white,
+                                                            padding:
+                                                                EdgeInsets.all(
+                                                                    5),
+                                                            alignment: Alignment
+                                                                .center,
+                                                            decoration:
+                                                                BoxDecoration(
+                                                              border: Border.all(
+                                                                  color: Colors
+                                                                      .black),
+                                                              borderRadius:
+                                                                  BorderRadius
+                                                                      .circular(
+                                                                          10),
+                                                              color:
+                                                                  Colors.white,
                                                             ),
                                                             height: 45,
                                                             child: Text(
-                                                              "confirm_order".tr,
-                                                              style: robotoMedium.copyWith(
-                                                                fontSize: Dimensions.fontSizeDefault,
+                                                              "confirm_order"
+                                                                  .tr,
+                                                              style:
+                                                                  robotoMedium
+                                                                      .copyWith(
+                                                                fontSize: Dimensions
+                                                                    .fontSizeDefault,
                                                               ),
                                                             ),
                                                           ),
                                                         ),
                                                       ),
-
                                                       SizedBox(
                                                         width: 10,
-                                                      ),   Expanded(
+                                                      ),
+                                                      Expanded(
                                                         child: GestureDetector(
                                                           onTap: () {
                                                             debugPrint(
@@ -1961,8 +2172,12 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen>
                                                             );
                                                           },
                                                           child: Container(
-                                                            padding:
-                                                                EdgeInsets.symmetric(horizontal: 5,vertical: 2),
+                                                            padding: EdgeInsets
+                                                                .symmetric(
+                                                                    horizontal:
+                                                                        5,
+                                                                    vertical:
+                                                                        2),
                                                             alignment: Alignment
                                                                 .center,
                                                             decoration:
@@ -1995,8 +2210,14 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen>
                                                   )
                                                 : SliderButton(
                                                     action: () {
-                                                      if (controllerOrderModel.orderStatus == 'pending' &&
-                                                          (controllerOrderModel.orderType == 'take_away' || restConfModel || selfDelivery)) {
+                                                      if (controllerOrderModel
+                                                                  .orderStatus ==
+                                                              'pending' &&
+                                                          (controllerOrderModel
+                                                                      .orderType ==
+                                                                  'take_away' ||
+                                                              restConfModel ||
+                                                              selfDelivery)) {
                                                         Get.dialog(
                                                             ConfirmationDialogWidget(
                                                               icon: Images

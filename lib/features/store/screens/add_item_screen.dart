@@ -1522,117 +1522,117 @@ class _AddItemScreenState extends State<AddItemScreen> with TickerProviderStateM
                     ]),
                   ),
                   const SizedBox(height: Dimensions.paddingSizeDefault),
-
-                  Row(children: [
-                    Text('item_images'.tr, style: robotoBold),
-                    const SizedBox(width: Dimensions.paddingSizeSmall),
-
-                    Text(
-                      '(${'max_size_2_mb'.tr})',
-                      style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).colorScheme.error),
-                    ),
-                  ]),
-                  const SizedBox(height: Dimensions.paddingSizeSmall),
-
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeLarge),
-                    decoration: BoxDecoration(
-                      color: Theme.of(context).cardColor,
-                      borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                      boxShadow: const [BoxShadow(color: Colors.black12, spreadRadius: 0, blurRadius: 5)],
-                    ),
-                    child: GridView.builder(
-                      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: 3, childAspectRatio: (1/1),
-                        mainAxisSpacing: Dimensions.paddingSizeSmall, crossAxisSpacing: Dimensions.paddingSizeSmall,
-                      ),
-                      physics: const NeverScrollableScrollPhysics(),
-                      shrinkWrap: true,
-                      itemCount: storeController.savedImages.length+storeController.rawImages.length+1,
-                      itemBuilder: (context, index) {
-                        bool savedImage = index < storeController.savedImages.length;
-                        XFile? file = (savedImage || index == (storeController.rawImages.length + storeController.savedImages.length))
-                            ? null : storeController.rawImages[index-storeController.savedImages.length];
-                        if(index == (storeController.rawImages.length + storeController.savedImages.length)) {
-                          return InkWell(
-                            onTap: () {
-                              if((storeController.savedImages.length+storeController.rawImages.length) < 6) {
-                                storeController.pickImages();
-                              }else {
-                                showCustomSnackBar('maximum_image_limit_is_6'.tr);
-                              }
-                            },
-                            child: DottedBorder(
-                              borderType: BorderType.RRect,
-                              radius: const Radius.circular(Dimensions.radiusDefault),
-                              dashPattern: const [8, 4],
-                              strokeWidth: 1,
-                              color: Theme.of(context).primaryColor.withValues(alpha: 0.5),
-                              child: Container(
-                                width: context.width, height: context.width,
-                                decoration: BoxDecoration(
-                                  color: Get.isDarkMode ? Colors.white.withValues(alpha: 0.05) : const Color(0xFFFAFAFA),
-                                  borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                                ),
-                                child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-
-                                  Icon(CupertinoIcons.photo_camera_solid, color: Theme.of(context).disabledColor.withValues(alpha: 0.5), size: 30),
-                                  const SizedBox(height: Dimensions.paddingSizeDefault),
-
-                                  RichText(
-                                    textAlign: TextAlign.center,
-                                    text: TextSpan(children: [
-                                      TextSpan(text: 'click_to_upload'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor)),
-                                    ]),
-                                  ),
-
-                                ]),
-                              ),
-                            ),
-                          );
-                        }
-                        return DottedBorder(
-                          borderType: BorderType.RRect,
-                          radius: const Radius.circular(Dimensions.radiusDefault),
-                          dashPattern: const [8, 4],
-                          strokeWidth: 1,
-                          color: Theme.of(context).primaryColor.withValues(alpha: 0.5),
-                          child: Stack(children: [
-
-                            ClipRRect(
-                              borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                              child: savedImage ? CustomImageWidget(
-                                image: storeController.savedImages[index],
-                                width: context.width, height: context.width, fit: BoxFit.cover,
-                              ) : GetPlatform.isWeb ? Image.network(
-                                file!.path, width: context.width, height: context.width, fit: BoxFit.cover,
-                              ) : Image.file(
-                                File(file!.path), width: context.width, height: context.width, fit: BoxFit.cover,
-                              ) ,
-                            ),
-
-                            Positioned(
-                              right: 0, top: 0,
-                              child: InkWell(
-                                onTap: () {
-                                  if(savedImage) {
-                                    storeController.removeSavedImage(index);
-                                  }else {
-                                    storeController.removeImage(index - storeController.savedImages.length);
-                                  }
-                                },
-                                child: const Padding(
-                                  padding: EdgeInsets.all(Dimensions.paddingSizeSmall),
-                                  child: Icon(Icons.delete_forever, color: Colors.red),
-                                ),
-                              ),
-                            ),
-
-                          ]),
-                        );
-                      },
-                    ),
-                  ),
+///............by gururaj sir.........
+                  // Row(children: [
+                  //   Text('item_images'.tr, style: robotoBold),
+                  //   const SizedBox(width: Dimensions.paddingSizeSmall),
+                  //
+                  //   Text(
+                  //     '(${'max_size_2_mb'.tr})',
+                  //     style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).colorScheme.error),
+                  //   ),
+                  // ]),
+                  // const SizedBox(height: Dimensions.paddingSizeSmall),
+                  //
+                  // Container(
+                  //   padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeLarge),
+                  //   decoration: BoxDecoration(
+                  //     color: Theme.of(context).cardColor,
+                  //     borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                  //     boxShadow: const [BoxShadow(color: Colors.black12, spreadRadius: 0, blurRadius: 5)],
+                  //   ),
+                  //   child: GridView.builder(
+                  //     gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  //       crossAxisCount: 3, childAspectRatio: (1/1),
+                  //       mainAxisSpacing: Dimensions.paddingSizeSmall, crossAxisSpacing: Dimensions.paddingSizeSmall,
+                  //     ),
+                  //     physics: const NeverScrollableScrollPhysics(),
+                  //     shrinkWrap: true,
+                  //     itemCount: storeController.savedImages.length+storeController.rawImages.length+1,
+                  //     itemBuilder: (context, index) {
+                  //       bool savedImage = index < storeController.savedImages.length;
+                  //       XFile? file = (savedImage || index == (storeController.rawImages.length + storeController.savedImages.length))
+                  //           ? null : storeController.rawImages[index-storeController.savedImages.length];
+                  //       if(index == (storeController.rawImages.length + storeController.savedImages.length)) {
+                  //         return InkWell(
+                  //           onTap: () {
+                  //             if((storeController.savedImages.length+storeController.rawImages.length) < 6) {
+                  //               storeController.pickImages();
+                  //             }else {
+                  //               showCustomSnackBar('maximum_image_limit_is_6'.tr);
+                  //             }
+                  //           },
+                  //           child: DottedBorder(
+                  //             borderType: BorderType.RRect,
+                  //             radius: const Radius.circular(Dimensions.radiusDefault),
+                  //             dashPattern: const [8, 4],
+                  //             strokeWidth: 1,
+                  //             color: Theme.of(context).primaryColor.withValues(alpha: 0.5),
+                  //             child: Container(
+                  //               width: context.width, height: context.width,
+                  //               decoration: BoxDecoration(
+                  //                 color: Get.isDarkMode ? Colors.white.withValues(alpha: 0.05) : const Color(0xFFFAFAFA),
+                  //                 borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                  //               ),
+                  //               child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                  //
+                  //                 Icon(CupertinoIcons.photo_camera_solid, color: Theme.of(context).disabledColor.withValues(alpha: 0.5), size: 30),
+                  //                 const SizedBox(height: Dimensions.paddingSizeDefault),
+                  //
+                  //                 RichText(
+                  //                   textAlign: TextAlign.center,
+                  //                   text: TextSpan(children: [
+                  //                     TextSpan(text: 'click_to_upload'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor)),
+                  //                   ]),
+                  //                 ),
+                  //
+                  //               ]),
+                  //             ),
+                  //           ),
+                  //         );
+                  //       }
+                  //       return DottedBorder(
+                  //         borderType: BorderType.RRect,
+                  //         radius: const Radius.circular(Dimensions.radiusDefault),
+                  //         dashPattern: const [8, 4],
+                  //         strokeWidth: 1,
+                  //         color: Theme.of(context).primaryColor.withValues(alpha: 0.5),
+                  //         child: Stack(children: [
+                  //
+                  //           ClipRRect(
+                  //             borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                  //             child: savedImage ? CustomImageWidget(
+                  //               image: storeController.savedImages[index],
+                  //               width: context.width, height: context.width, fit: BoxFit.cover,
+                  //             ) : GetPlatform.isWeb ? Image.network(
+                  //               file!.path, width: context.width, height: context.width, fit: BoxFit.cover,
+                  //             ) : Image.file(
+                  //               File(file!.path), width: context.width, height: context.width, fit: BoxFit.cover,
+                  //             ) ,
+                  //           ),
+                  //
+                  //           Positioned(
+                  //             right: 0, top: 0,
+                  //             child: InkWell(
+                  //               onTap: () {
+                  //                 if(savedImage) {
+                  //                   storeController.removeSavedImage(index);
+                  //                 }else {
+                  //                   storeController.removeImage(index - storeController.savedImages.length);
+                  //                 }
+                  //               },
+                  //               child: const Padding(
+                  //                 padding: EdgeInsets.all(Dimensions.paddingSizeSmall),
+                  //                 child: Icon(Icons.delete_forever, color: Colors.red),
+                  //               ),
+                  //             ),
+                  //           ),
+                  //
+                  //         ]),
+                  //       );
+                  //     },
+                  //   ),
+                  // ),
 
                 ]),
               )),
