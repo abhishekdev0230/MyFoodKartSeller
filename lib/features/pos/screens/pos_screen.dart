@@ -16,6 +16,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_typeahead/flutter_typeahead.dart';
 import 'package:get/get.dart';
 
+
+
 class PosScreen extends StatefulWidget {
   const PosScreen({super.key});
 
@@ -31,66 +33,95 @@ class _PosScreenState extends State<PosScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-
       appBar: AppBar(
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios),
           color: Theme.of(context).textTheme.bodyLarge!.color,
           onPressed: () => Get.back(),
         ),
-        title: TypeAheadField(
-          textFieldConfiguration: TextFieldConfiguration(
-            controller: _searchController,
-            textInputAction: TextInputAction.search,
-            autofocus: false,
-            textCapitalization: TextCapitalization.words,
-            keyboardType: TextInputType.name,
-            decoration: InputDecoration(
-              hintText: 'search_item'.tr,
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(10),
-                borderSide: const BorderSide(style: BorderStyle.none, width: 0),
-              ),
-              hintStyle: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).hintColor),
-              filled: true, fillColor: Theme.of(context).cardColor,
-            ),
-            style: robotoRegular.copyWith(
-              color: Theme.of(context).textTheme.bodyLarge!.color, fontSize: Dimensions.fontSizeLarge,
-            ),
-          ),
-          suggestionsCallback: (pattern) async {
-            return await Get.find<PosController>().searchItem(pattern);
-          },
-          itemBuilder: (context, Item suggestion) {
-            return Padding(
-              padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-              child: Row(children: [
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                  child: CustomImageWidget(
-                    image: '${suggestion.imageFullUrl}',
-                    height: 40, width: 40, fit: BoxFit.cover,
+          title: TypeAheadField<Item>(
+            suggestionsCallback: (String pattern) async {
+              return await Get.find<PosController>().searchItem(pattern);
+            },
+
+            itemBuilder: (context, Item suggestion) {
+              return Padding(
+                padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                child: Row(
+                  children: [
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                      child: CustomImageWidget(
+                        image: suggestion.imageFullUrl ?? '',
+                        height: 40,
+                        width: 40,
+                        fit: BoxFit.cover,
+                      ),
+                    ),
+                    const SizedBox(width: Dimensions.paddingSizeSmall),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            suggestion.name ?? '',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: robotoRegular.copyWith(
+                              fontSize: Dimensions.fontSizeLarge,
+                              color: Theme.of(context).textTheme.bodyLarge!.color,
+                            ),
+                          ),
+                          Text(
+                            PriceConverterHelper.convertPrice(suggestion.price),
+                            style: robotoRegular.copyWith(
+                              fontSize: Dimensions.fontSizeSmall,
+                              color: Theme.of(context).textTheme.bodyLarge!.color,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            },
+
+            onSelected: (Item suggestion) {
+              _searchController.clear();
+              Get.bottomSheet(ItemBottomSheetWidget(item: suggestion));
+            },
+
+            builder: (context, controller, focusNode) {
+              _searchController.value = controller.value;
+
+              return TextField(
+                controller: controller,
+                focusNode: focusNode,
+                textInputAction: TextInputAction.search,
+                textCapitalization: TextCapitalization.words,
+                keyboardType: TextInputType.name,
+                decoration: InputDecoration(
+                  hintText: 'search_item'.tr,
+                  filled: true,
+                  fillColor: Theme.of(context).cardColor,
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(10),
+                    borderSide: BorderSide.none,
+                  ),
+                  hintStyle: robotoRegular.copyWith(
+                    fontSize: Dimensions.fontSizeDefault,
+                    color: Theme.of(context).hintColor,
                   ),
                 ),
-                const SizedBox(width: Dimensions.paddingSizeSmall),
-                Expanded(
-                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text(suggestion.name!, maxLines: 1, overflow: TextOverflow.ellipsis, style: robotoRegular.copyWith(
-                      color: Theme.of(context).textTheme.bodyLarge!.color, fontSize: Dimensions.fontSizeLarge,
-                    )),
-                    Text(PriceConverterHelper.convertPrice(suggestion.price), style: robotoRegular.copyWith(
-                      color: Theme.of(context).textTheme.bodyLarge!.color, fontSize: Dimensions.fontSizeSmall,
-                    )),
-                  ]),
+                style: robotoRegular.copyWith(
+                  fontSize: Dimensions.fontSizeLarge,
+                  color: Theme.of(context).textTheme.bodyLarge!.color,
                 ),
-              ]),
-            );
-          },
-          onSuggestionSelected: (Item suggestion) {
-            _searchController.text = '';
-            Get.bottomSheet(ItemBottomSheetWidget(item: suggestion));
-          },
-        ),
+              );
+            },
+          ),
+
         backgroundColor: Theme.of(context).cardColor,
         elevation: 0,
         actions: [

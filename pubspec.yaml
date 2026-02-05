@@ -27,7 +27,7 @@ dependencies:
   vibration: ^2.0.0
   audioplayers: ^6.1.0
   flutter_switch: ^0.3.2
-  flutter_typeahead: ^4.3.7
+  flutter_typeahead: ^5.2.0
   phone_numbers_parser: ^9.0.0
   country_code_picker: ^3.0.0
   flutter_widget_from_html_core: ^0.15.2
